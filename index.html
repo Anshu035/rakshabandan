@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Raksha Bandhan</title>
+
+<!-- Correct Font Awesome Link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0ac, #ffb6b9, #fad0c4, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+    overflow-x: hidden;
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.container {
+    text-align: center;
+    padding: 20px;
+    color: #4a2c2a;
+    max-width: 1000px;
+    margin: auto;
+}
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    color: #c0392b;
+    text-shadow: 2px 2px #fff;
+    animation: fadeInDown 1.5s ease;
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.rakhi-icon {
+    font-size: 100px;
+    color: #d6336c;
+    animation: spin 6s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.message-box {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 15px 20px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    min-height: 150px;
+}
+.signature {
+    margin-top: 15px;
+    font-style: italic;
+    color: #6b1a14;
+    font-weight: bold;
+}
+button {
+    margin-top: 25px;
+    background: #e74c3c;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+button:hover {
+    transform: scale(1.05);
+    background: #c0392b;
+}
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall 4s linear infinite;
+    z-index: 9999;
+    pointer-events: none;
+}
+@keyframes fall {
+    0% {transform: translateY(0) rotate(0);}
+    100% {transform: translateY(110vh) rotate(360deg);}
+}
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: none;
+}
+.footer-content {
+    text-align: center;
+    max-width: 600px;
+}
+.footer-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #d63384;
+    margin-bottom: 10px;
+}
+.footer-text {
+    color: #444;
+    font-size: 1em;
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎀 Happy Raksha Bandhan 🎀</h1>
+
+    <div style="text-align:center; margin: 20px 0;">
+       <!-- Rakhi-like spinner -->
+    <i class="fas fa-circle-notch rakhi-icon" style="color:#d6336c;"></i>
+    <!-- Flower icon -->
+    <i class="fas fa-spa" style="font-size:80px; color:orange; margin:0 15px;"></i>
+    <!-- Rakhi-like spinner again -->
+    <i class="fas fa-circle-notch rakhi-icon" style="color:#ff4d6d;"></i>
+    </div>
+
+    <div class="message-box" id="typed-text"></div>
+
+    <div class="signature">— Ankush Koundal</div>
+
+    <button onclick="startCelebration()">🎉 Celebration Shuru Karo 🎉</button>
+</div>
+
+<footer>
+  <div class="footer-content">
+    <p class="footer-title">Your Favourite Ankush Koundal❤️</p>
+    <p class="footer-text">
+      On this Raksha Bandhan, I celebrate the beautiful bond of love, trust, and care between brothers and sisters.  
+      I believe in making every moment special, and this page is my little way to bring smiles and joy on this auspicious day.
+    </p>
+  </div>
+</footer>
+
+<script>
+let messages = [
+    "“Rakhi ke is pavitra bandhan mein, judta hai ek pyara sa rishta.”",
+    "“Behen ka pyaar aur Bhai ki raksha, dono ka ehsaas hota hai is din.”",
+    "“Rishton ka yeh tyohar hamesha humare dilon ko jodta rahe.”"
+];
+let msgIndex = 0, charIndex = 0;
+function typeEffect(){
+    if(charIndex < messages[msgIndex].length){
+        document.getElementById("typed-text").innerHTML += messages[msgIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeEffect, 50);
+    } else {
+        setTimeout(()=>{
+            document.getElementById("typed-text").innerHTML = "";
+            msgIndex = (msgIndex+1) % messages.length;
+            charIndex = 0;
+            typeEffect();
+        }, 2000);
+    }
+}
+typeEffect();
+
+function startCelebration(){
+    for(let i=0;i<30;i++){
+        let elem = document.createElement("div");
+        elem.classList.add("heart");
+        elem.style.left = Math.random()*100 + "vw";
+        elem.style.animationDuration = (2 + Math.random()*3) + "s";
+        elem.innerHTML = ["💖","💝","💓","💞","💕","🎉","🎊","✨","🌸","🌼"][Math.floor(Math.random()*10)];
+        document.body.appendChild(elem);
+        setTimeout(()=>{elem.remove();},5000);
+    }
+}
+</script>
+
+</body>
+</html>
